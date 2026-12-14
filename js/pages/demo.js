@@ -1,5 +1,5 @@
 /**
- * Demo Page — Interactive dashboard with real data from the SQLite backup.
+ * Demo Page: Interactive dashboard with real data from the SQLite backup.
  * Loads data from static JSON files (no backend required).
  */
 
@@ -14,19 +14,10 @@ function renderDemoPage() {
         <div class="animate-in">
             <h1>Interactive Demo</h1>
             <p class="page-lead">
-                Live dashboard powered by real data from a Worka scraping session conducted on 
-                <strong>April 20, 2026</strong>. All charts and tables below are rendered client-side 
-                from pre-exported JSON — no backend server required.
+                Explore <strong>2,007 public job postings</strong> collected by Worka on <strong>April 20, 2026</strong>
+                from Glints, JobStreet, Kalibrr, and Talentics. Charts summarize the full run, and the searchable table below
+                loads a 200-job sample in your browser with no backend server required.
             </p>
-
-            <div class="callout callout-info">
-                <div class="callout-title"><i data-lucide="info" class="callout-icon"></i> About This Data</div>
-                <p>
-                    This demo uses <strong>2,007 real job postings</strong> scraped from Glints, JobStreet, 
-                    Kalibrr, and Talentics in a single automated session. All data represents publicly 
-                    available job listings. A sample of 200 jobs is loaded for the interactive table below.
-                </p>
-            </div>
 
             <div id="demo-loading" style="text-align:center;padding:var(--space-2xl);color:var(--text-muted)">
                 Loading data...

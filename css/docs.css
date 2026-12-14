@@ -1,12 +1,12 @@
 /* ═══════════════════════════════════════════════════════════════════════════════
-   Worka Documentation — Design System
+   Worka Documentation: Design System
    Theme: Dark gray + muted gold accent (minimalist, premium)
    Ref: antigravity.google/docs style
    ═══════════════════════════════════════════════════════════════════════════════ */
 
 /* ── Design Tokens ──────────────────────────────────────────────────────────── */
 :root {
-    /* Backgrounds — warm dark gray, NOT pure black */
+    /* Backgrounds: warm dark gray, NOT pure black */
     --bg-base: #1a1a1a;
     --bg-sidebar: #1e1e1e;
     --bg-surface: #242424;
@@ -26,7 +26,7 @@
     --text-muted: #5a5a5a;
     --text-heading: #f0f0f0;
 
-    /* Gold Accent — muted, warm, NOT flashy */
+    /* Gold Accent: muted, warm, NOT flashy */
     --gold: #B8973A;
     --gold-light: #C9A84C;
     --gold-dim: #8a7230;

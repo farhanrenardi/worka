@@ -1,5 +1,5 @@
 /**
- * Charts — lightweight SVG-based donut and bar charts for the documentation demo.
+ * Charts: lightweight SVG-based donut and bar charts for the documentation demo.
  * No external dependencies. All rendering is pure DOM/SVG.
  */
 

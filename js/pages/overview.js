@@ -1,101 +1,166 @@
 /**
- * Overview Page — Worka 2.0 Strategic Positioning, Motivation, and Architecture Flow.
- * Strictly zero emojis. Theme-consistent with dark-gold styling.
+ * Overview Page: Plain-language product summary, core capabilities, and manual vs. automated benchmark.
  */
 function renderOverviewPage() {
     return `
         <div class="animate-in">
-            <h1>Worka 2.0 — Automated Labor Market Data Pipeline</h1>
+            <h1>Worka</h1>
             <p class="page-lead">
-                An enterprise-grade, end-to-end ELT (Extract-Load-Transform) data engineering pipeline 
-                and self-healing ingestion platform designed to collect, model, enrich, and serve 
-                technical labor market intelligence across Southeast Asia.
+                Worka collects job listings from 5 Indonesian job portals (Glints, JobStreet, LinkedIn, Kalibrr, and Talentics),
+                groups each role and employer type with AI, and scores how well each opening matches your CV.
             </p>
 
             <div class="card-grid stagger">
                 <div class="stat-card animate-in">
                     <div class="stat-number">2,007</div>
-                    <div class="stat-label">Indexed Job Records</div>
+                    <div class="stat-label">Indexed Listings</div>
                 </div>
                 <div class="stat-card animate-in">
-                    <div class="stat-number">768</div>
-                    <div class="stat-label">Vector Dimensions</div>
+                    <div class="stat-number">5 Portals</div>
+                    <div class="stat-label">Collected in One Run</div>
                 </div>
                 <div class="stat-card animate-in">
-                    <div class="stat-number">4 Marts</div>
-                    <div class="stat-label">Kimball Star Schema</div>
+                    <div class="stat-number">5 Tracks</div>
+                    <div class="stat-label">Role Categories</div>
                 </div>
                 <div class="stat-card animate-in">
                     <div class="stat-number">&lt; 5 Min</div>
-                    <div class="stat-label">End-to-End Pipeline</div>
+                    <div class="stat-label">Full Pipeline Run</div>
                 </div>
             </div>
 
-            <h2>Background &amp; Motivation</h2>
+            <h2>Why Worka Exists</h2>
             <p>
-                Labor market data across major tech portals (Glints, JobStreet, LinkedIn, Kalibrr, Talentics) 
-                is fragmented, unstructured, and volatile. Scraping scripts frequently fail due to front-end DOM changes, 
-                dynamic class name hashing, and anti-bot measures. Moreover, raw web scrape data lacks formal 
-                dimensional modeling, making quantitative career planning and skill benchmarking unreliable.
+                Searching multiple job boards by hand takes hours. Every site formats job titles differently, reposts old openings,
+                and buries required tools inside long descriptions. Tracking ~200 listings in a spreadsheet means copying links one by one,
+                checking whether each employer is a tech or non-tech company, and comparing skill requirements line by line against your resume.
+            </p>
+            <p>
+                Worka runs that collection and sorting process in one command, removes duplicate postings across portals,
+                and highlights both the jobs that match your background and the technical skills you are missing.
             </p>
 
-            <div class="callout callout-gold">
-                <div class="callout-title"><i data-lucide="help-circle" class="callout-icon"></i> The Strategic Problem</div>
-                <p>
-                    <strong>"How can data professionals and job seekers accurately track verified technical skill demands, 
-                    market compensation benchmarks, and semantic role fits without manual data collection?"</strong>
-                </p>
-                <p>
-                    Worka 2.0 answers this quantitatively by automating the full data lifecycle: from two-tier self-healing 
-                    crawling to Kimball star schema data transformation and vector-assisted semantic candidate matching.
-                </p>
-            </div>
-
-            <h2>End-to-End System Pipeline Flow</h2>
-            <p>
-                Worka 2.0 replaces ad-hoc scraping scripts with a structured 5-stage ELT architecture:
-            </p>
-
-            ${renderPipelineFlowSvg()}
-
-            <h2>Core Capabilities</h2>
+            <h2>What It Does</h2>
             <div class="card-grid">
                 <div class="doc-card">
-                    <h3><i data-lucide="shield-alert" class="inline-icon"></i> Two-Tier Self-Healing Ingestion</h3>
-                    <p>High-speed deterministic CSS parsing that automatically cascades to Google Gemini Flash models (3.7 &gt; 3.6 &gt; 3.5) whenever front-end class name mutations or DOM drift are detected.</p>
+                    <h3><i data-lucide="search" class="inline-icon"></i> Collects From 5 Portals</h3>
+                    <p>Scrapes public listings from Glints, JobStreet, LinkedIn, Kalibrr, and Talentics. If a site changes its HTML layout and normal CSS selectors return zero results, Gemini AI extracts the job cards from raw HTML as a fallback.</p>
                 </div>
                 <div class="doc-card">
-                    <h3><i data-lucide="database" class="inline-icon"></i> Immutable Raw Data Lake</h3>
-                    <p>Every batch lands immutably partitioned by source portal and UTC ingestion date. A composite SHA256 hash (<code>url|title|company</code>) guarantees strict idempotency and zero data loss.</p>
+                    <h3><i data-lucide="database" class="inline-icon"></i> Removes Duplicates</h3>
+                    <p>Saves a raw JSON backup of every batch and fingerprints each listing by URL, title, and company name so reposted openings are not counted twice.</p>
                 </div>
                 <div class="doc-card">
-                    <h3><i data-lucide="layers" class="inline-icon"></i> Kimball Star Schema via dbt Core</h3>
-                    <p>Transforms raw payloads into an enterprise star schema consisting of central fact postings (<code>fact_job_postings</code>) and conformed dimensions (<code>dim_companies</code>, <code>dim_skills</code>, <code>dim_locations</code>).</p>
+                    <h3><i data-lucide="tag" class="inline-icon"></i> Groups Roles &amp; Employers</h3>
+                    <p>Classifies listings into Data Analyst, Data Scientist, Management Trainee, Consultant, or Other, and tags each employer as an IT Company or Non IT Company.</p>
                 </div>
                 <div class="doc-card">
-                    <h3><i data-lucide="cpu" class="inline-icon"></i> Hybrid Semantic CV Matching</h3>
-                    <p>Computes 768-dimensional embeddings via Gemini Embedding 1 to power a weighted hybrid ranking algorithm: 60% vector cosine similarity and 40% skill taxonomy Jaccard overlap.</p>
-                </div>
-                <div class="doc-card">
-                    <h3><i data-lucide="user-check" class="inline-icon"></i> Human-in-the-Loop Stealth Session</h3>
-                    <p>Browser automation maintains persistent Chrome context with 7+ anti-bot patches. If a login wall or CAPTCHA appears, a visible CDP session triggers a UI prompt allowing manual intervention.</p>
-                </div>
-                <div class="doc-card">
-                    <h3><i data-lucide="zap" class="inline-icon"></i> High-Throughput FastAPI Serving</h3>
-                    <p>Exposes REST API v2 endpoints for dimensional job queries, skill aggregations, and on-demand CV resume parsing served to this zero-build Vanilla JS single-page interface.</p>
+                    <h3><i data-lucide="file-check" class="inline-icon"></i> Matches Your CV</h3>
+                    <p>Compares an uploaded PDF or DOCX resume against indexed listings using 60% experience similarity and 40% exact skill overlap, returning matched and missing skills for every job.</p>
                 </div>
             </div>
 
-            <h2>Documentation Navigation</h2>
-            <p>Explore the following deep-dive sections:</p>
-            <ul>
-                <li><strong>Architecture</strong> — Full ELT pipeline, Kimball star schema ERD, and REST API v2 specification</li>
-                <li><strong>Scraping Engine</strong> — Two-tier self-healing logic, anti-bot stealth patches, and CDP sessions</li>
-                <li><strong>AI Pipeline</strong> — Gemini Flash cascade (3.7 &gt; 3.6 &gt; 3.5), Gemini Embedding 1, and hybrid matching</li>
-                <li><strong>Manual vs Worka</strong> — Quantitative benchmarking of manual job hunting vs automated pipeline</li>
-                <li><strong>Interactive Demo</strong> — Live client-side exploration of 2,007 indexed job postings</li>
-                <li><strong>Technology Stack</strong> — Complete technical specifications and environment configuration</li>
-            </ul>
+            <h2>Manual Job Tracking vs. Worka</h2>
+            <p>
+                Timed against ~200 job postings across 5 portals for Data Analyst, Data Scientist, Management Trainee, and Consultant roles:
+            </p>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <div class="comparison-title"><i data-lucide="user" class="inline-icon"></i> Manual Spreadsheet Tracking</div>
+
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <div class="step-label">Log in and search keywords across 5 portals</div>
+                            <div class="step-time">~25 min</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <div class="step-label">Open tabs and copy title, company, location, salary, and URL</div>
+                            <div class="step-time">~55 min</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <div class="step-label">Read descriptions to group role tracks and IT vs. Non-IT employers</div>
+                            <div class="step-time">~75 min</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <div class="step-label">Clean messy text and delete duplicate postings</div>
+                            <div class="step-time">~25 min</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <div class="step-label">Compare CV skills against listings and build summary charts</div>
+                            <div class="step-time">~75 min</div>
+                        </div>
+                    </div>
+
+                    <div class="time-total">
+                        <div class="time-total-number">~4.2 hours</div>
+                        <div class="time-total-label">Manual Survey Time</div>
+                    </div>
+                </div>
+
+                <div class="comparison-col highlight">
+                    <div class="comparison-title"><i data-lucide="zap" class="inline-icon"></i> Worka Automated Run</div>
+
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <div class="step-label">Run one CLI command or API trigger</div>
+                            <div class="step-time">&lt; 2 sec (<code>pipeline_runner.py</code>)</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <div class="step-label">Scrape 5 portals concurrently with automatic HTML fallback</div>
+                            <div class="step-time">~90 sec</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <div class="step-label">Save raw JSON backup, deduplicate, and build SQL tables</div>
+                            <div class="step-time">~30 sec</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <div class="step-label">Classify role tracks and IT vs. Non-IT companies with Gemini</div>
+                            <div class="step-time">~35 sec</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <div class="step-label">Score CV matches and render dashboard analytics</div>
+                            <div class="step-time">~20 sec</div>
+                        </div>
+                    </div>
+
+                    <div class="time-total">
+                        <div class="time-total-number" style="color: var(--gold-light);">&lt; 5 minutes</div>
+                        <div class="time-total-label">Total Pipeline Duration (~98% Time Saved)</div>
+                    </div>
+                </div>
+            </div>
+
+            <p>
+                Browse <a href="#demo" data-page="demo">2,007 real scraped listings in the Interactive Demo</a>,
+                or see <a href="#how-it-works" data-page="how-it-works">How It Works</a> for the scraper fallback logic, database schema, and CV scoring formula.
+            </p>
         </div>
     `;
 }

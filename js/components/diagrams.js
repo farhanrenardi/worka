@@ -34,7 +34,7 @@ function renderPipelineFlowSvg() {
                 </g>
                 <g transform="translate(12, 115)">
                     <rect width="136" height="60" rx="6" fill="#2a2a2a" stroke="rgba(184,151,58,0.3)" />
-                    <text x="68" y="22" text-anchor="middle" fill="#C9A84C" font-size="12" font-weight="500">Self-Healing Adapter</text>
+                    <text x="68" y="22" text-anchor="middle" fill="#C9A84C" font-size="12" font-weight="500">Parser + AI Fallback</text>
                     <text x="68" y="38" text-anchor="middle" fill="#9a9a9a" font-size="10">Fast CSS Selector</text>
                     <text x="68" y="50" text-anchor="middle" fill="#5bb8ce" font-size="9">Gemini Flash Fallback</text>
                 </g>
@@ -75,7 +75,7 @@ function renderPipelineFlowSvg() {
                     <text x="63" y="58" text-anchor="middle" fill="#9a9a9a" font-size="10">&amp; UTC Ingestion Date</text>
                     <text x="63" y="76" text-anchor="middle" fill="#9b87d4" font-size="9">JSON Batches</text>
                 </g>
-                <text x="75" y="295" text-anchor="middle" fill="#5a5a5a" font-size="10" font-style="italic">Replayable Raw Data</text>
+                <text x="75" y="295" text-anchor="middle" fill="#5a5a5a" font-size="10" font-style="italic">Raw JSON Backup</text>
             </g>
 
             <!-- Connector 2 -> 3 -->
@@ -139,7 +139,7 @@ function renderPipelineFlowSvg() {
                     <text x="63" y="22" text-anchor="middle" fill="#C9A84C" font-size="12" font-weight="500">Gemini Embedding 1</text>
                     <text x="63" y="40" text-anchor="middle" fill="#9a9a9a" font-size="10">text-embedding</text>
                     <text x="63" y="55" text-anchor="middle" fill="#5fba8a" font-size="9">768-Dim Dense Vectors</text>
-                    <text x="63" y="68" text-anchor="middle" fill="#9a9a9a" font-size="9">Semantics Extraction</text>
+                    <text x="63" y="68" text-anchor="middle" fill="#9a9a9a" font-size="9">Job &amp; CV Vectors</text>
                 </g>
 
                 <g transform="translate(12, 245)">
@@ -161,7 +161,7 @@ function renderPipelineFlowSvg() {
                 <g transform="translate(10, 50)">
                     <rect width="120" height="48" rx="6" fill="#2a2a2a" stroke="rgba(255,255,255,0.06)" />
                     <text x="60" y="20" text-anchor="middle" fill="#f0f0f0" font-size="11" font-weight="500">FastAPI REST v2</text>
-                    <text x="60" y="35" text-anchor="middle" fill="#9a9a9a" font-size="9">High-throughput API</text>
+                    <text x="60" y="35" text-anchor="middle" fill="#9a9a9a" font-size="9">REST Endpoints</text>
                 </g>
 
                 <g transform="translate(10, 108)">
@@ -417,7 +417,7 @@ function renderHybridMatcherSvg() {
                 <text x="125" y="24" text-anchor="middle" fill="#C9A84C" font-size="12" font-weight="700">Branch A: Vector Semantics (60%)</text>
                 <text x="125" y="44" text-anchor="middle" fill="#f0f0f0" font-size="11">Gemini Embedding 1 (768-dim)</text>
                 <text x="125" y="60" text-anchor="middle" fill="#9a9a9a" font-size="10">Cosine Similarity: dot(A, B) / (|A| * |B|)</text>
-                <text x="125" y="76" text-anchor="middle" fill="#5fba8a" font-size="9">Captures contextual &amp; cross-domain intent</text>
+                <text x="125" y="76" text-anchor="middle" fill="#5fba8a" font-size="9">Matches role context and related experience</text>
             </g>
 
             <!-- Branch B: Skill Taxonomy Jaccard Overlap -->
@@ -426,7 +426,7 @@ function renderHybridMatcherSvg() {
                 <text x="125" y="24" text-anchor="middle" fill="#C9A84C" font-size="12" font-weight="700">Branch B: Skill Taxonomy (40%)</text>
                 <text x="125" y="44" text-anchor="middle" fill="#f0f0f0" font-size="11">dbt dim_skills Taxonomy</text>
                 <text x="125" y="60" text-anchor="middle" fill="#9a9a9a" font-size="10">Jaccard Index: |S_cv ∩ S_job| / |S_cv ∪ S_job|</text>
-                <text x="125" y="76" text-anchor="middle" fill="#5bb8ce" font-size="9">Guarantees exact required technical keywords</text>
+                <text x="125" y="76" text-anchor="middle" fill="#5bb8ce" font-size="9">Checks exact required technical skills</text>
             </g>
 
             <!-- Converge to Scoring Node -->
