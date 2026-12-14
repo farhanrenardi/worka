@@ -2,7 +2,7 @@
 
 Worka collects job listings from 5 Indonesian job portals (Glints, JobStreet, LinkedIn, Kalibrr, and Talentics), categorizes roles and employer types with AI, and scores how well each opening matches your CV.
 
-- **Live Documentation & Interactive Demo:** [https://farhanrenardi.github.io/-worka-jobmapper_and_scraper/](https://farhanrenardi.github.io/-worka-jobmapper_and_scraper/)
+- **Live Documentation & Interactive Demo:** [https://farhanrenardi.github.io/worka/](https://farhanrenardi.github.io/worka/)
 - **Main Codebase Repository:** [https://github.com/farhanrenardi/worka-jobmapper_and_scraper](https://github.com/farhanrenardi/worka-jobmapper_and_scraper)
 
 ---
